@@ -1,0 +1,17 @@
+﻿id: map-web
+name: Map Web UI
+mode: consult
+enrich: |
+    Legenda: verde=bom, vermelho=crítico, cinza=sem dados.
+    Cor nunca é o único sinal — texto/padrões para a11y.
+validate: |
+    Typecheck web; legenda textual presente; proxy /v1 → API.
+autonomy:
+  - consult_post
+scope:
+  paths:
+    - apps/web/**
+
+guardrails:
+  no_merge: true
+  consult_only: true

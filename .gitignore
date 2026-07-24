@@ -11,3 +11,11 @@ coverage/
 *.local
 data/recordings/
 .pnpm-store/
+
+# ARAH hot state (do not version)
+.arah/local/
+.arah/audit/
+.arah/observability/
+.arah/bus/
+.arah/organism/
+.cursor/arah-live/

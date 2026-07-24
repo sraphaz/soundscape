@@ -1,0 +1,72 @@
+flowchart LR
+  %% Gerado por scripts/agents/export-agent-graph.ps1 — não editar à mão
+  subgraph CHOREOGRAPHY["Coreografia (paths -> rules)"]
+    rule_architecture_docs["architecture-docs"]
+    rule_biocomponent_meta["biocomponent-meta"]
+    rule_craft_backend["craft-backend"]
+    rule_craft_frontend["craft-frontend"]
+    rule_domain_bioacoustic_base["domain-bioacoustic-base"]
+    rule_domain_health_map_api["domain-health-map-api"]
+    rule_domain_map_web["domain-map-web"]
+    rule_economy_intelligence["economy-intelligence"]
+    rule_infra_deploy["infra-deploy"]
+    rule_pr_always["pr-always"]
+    rule_specs_sdd["specs-sdd"]
+    rule_testing_strategy["testing-strategy"]
+  end
+  subgraph OPERATIONAL["Agentes operacionais"]
+    agent_backend(["backend"])
+    agent_docs_steward(["docs-steward"])
+    agent_frontend(["frontend"])
+    agent_orchestrator(["orchestrator"])
+    agent_pr_steward(["pr-steward"])
+    agent_qa(["qa"])
+    agent_release(["release"])
+    agent_security(["security"])
+    agent_solutions_architect(["solutions-architect"])
+    agent_spec_steward(["spec-steward"])
+  end
+  subgraph DOMAIN["Agentes de domínio (consultivos)"]
+    agent_architecture_documenter{{"architecture-documenter"}}
+    agent_bioacoustic_base{{"bioacoustic-base"}}
+    agent_clean_craft_advisor{{"clean-craft-advisor"}}
+    agent_health_map_api{{"health-map-api"}}
+    agent_map_web{{"map-web"}}
+    agent_test_architect{{"test-architect"}}
+  end
+  rule_architecture_docs --> agent_architecture_documenter
+  rule_architecture_docs --> agent_clean_craft_advisor
+  rule_architecture_docs --> agent_solutions_architect
+  rule_biocomponent_meta --> agent_docs_steward
+  rule_biocomponent_meta --> agent_orchestrator
+  rule_biocomponent_meta --> agent_solutions_architect
+  rule_biocomponent_meta --> agent_spec_steward
+  rule_craft_backend --> agent_backend
+  rule_craft_backend --> agent_solutions_architect
+  rule_craft_frontend --> agent_frontend
+  rule_domain_bioacoustic_base --> agent_bioacoustic_base
+  rule_domain_health_map_api --> agent_health_map_api
+  rule_domain_map_web --> agent_map_web
+  rule_economy_intelligence --> agent_docs_steward
+  rule_economy_intelligence --> agent_orchestrator
+  rule_economy_intelligence --> agent_spec_steward
+  rule_infra_deploy --> agent_release
+  rule_pr_always --> agent_clean_craft_advisor
+  rule_pr_always --> agent_pr_steward
+  rule_pr_always --> agent_qa
+  rule_pr_always --> agent_security
+  rule_pr_always --> agent_test_architect
+  rule_specs_sdd --> agent_spec_steward
+  rule_testing_strategy --> agent_qa
+  rule_testing_strategy --> agent_test_architect
+  subgraph REVIEW["Pipeline de revisão (termina em humano)"]
+    gate_ci["ci"]
+    gate_qa["qa"]
+    gate_bot_review["bot-review"]
+    gate_pr_steward["pr-steward"]
+    gate_human_review[["human-review"]]
+  end
+  gate_bot_review --> gate_pr_steward
+  gate_ci --> gate_pr_steward
+  gate_pr_steward --> gate_human_review
+  gate_qa --> gate_pr_steward

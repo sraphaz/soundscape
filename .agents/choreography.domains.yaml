@@ -1,0 +1,28 @@
+﻿# Coreografia de domínio — gerada por domain-sync.ps1 (não editar à mão)
+version: 1
+updated: 2026-07-24
+rules:
+  - id: domain-bioacoustic-base
+    paths:
+      - packages/core/**
+      - openapi/**
+      - docs/VISION.md
+    agents:
+      - id: bioacoustic-base
+        type: domain
+        autonomy: [consult_post]
+  - id: domain-health-map-api
+    paths:
+      - apps/api/**
+    agents:
+      - id: health-map-api
+        type: domain
+        autonomy: [consult_post]
+  - id: domain-map-web
+    paths:
+      - apps/web/**
+    agents:
+      - id: map-web
+        type: domain
+        autonomy: [consult_post]
+

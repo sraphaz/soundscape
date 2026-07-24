@@ -1,0 +1,17 @@
+﻿id: health-map-api
+name: Health Map API
+mode: consult
+enrich: |
+    Endpoints MVP: GET /v1/health-map, /v1/points, recording metadata stub.
+    Consumidores externos (ex. World Monitor) leem esta camada.
+validate: |
+    Testes de API passam; CORS ok para web local; validação de lat/lon no POST.
+autonomy:
+  - consult_post
+scope:
+  paths:
+    - apps/api/**
+
+guardrails:
+  no_merge: true
+  consult_only: true

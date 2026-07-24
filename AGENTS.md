@@ -41,6 +41,15 @@ Após `sky link`:
 ./scripts/sky.ps1 pull-spec
 ```
 
-## ARAH Harness (opcional)
+## ARAH Harness
 
-Perfil ainda exploratório no forge (`tier: not_applicable`). Quando a arquitetura amadurecer, considerar [ARAH Harness](https://github.com/sraphaz/arah-harness) para specs, agentes e CI agentic.
+Instalado neste repo ([sraphaz/arah-harness](https://github.com/sraphaz/arah-harness)).
+
+```powershell
+# Domínios → agents consultivos
+powershell -File ..\arah-harness\cli\arah.ps1 domain sync -Target .
+powershell -File ..\arah-harness\cli\arah.ps1 doctor -Target .
+```
+
+Config: `arah.config.yaml` · manifests: `.agents/` · skills: `.skills/`
+

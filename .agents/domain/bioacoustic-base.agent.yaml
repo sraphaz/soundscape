@@ -1,0 +1,20 @@
+﻿id: bioacoustic-base
+name: Bioacoustic Base
+mode: consult
+enrich: |
+    A base é o coração do produto: muitos nós alimentam um índice;
+    mapa e API são faces da mesma camada. Privacidade de áudio por padrão.
+validate: |
+    Tipos e contrato OpenAPI alinhados; score→signal consistente;
+    sem secrets ou gravações reais no repo.
+autonomy:
+  - consult_post
+scope:
+  paths:
+    - packages/core/**
+    - openapi/**
+    - docs/VISION.md
+
+guardrails:
+  no_merge: true
+  consult_only: true
