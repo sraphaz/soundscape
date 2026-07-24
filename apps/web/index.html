@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Soundscape</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <p class="brand">Soundscape</p>
+      <p class="tag">Collaborative bioacoustic base</p>
+    </header>
+    <main id="main">
+      <section class="map-panel" aria-labelledby="map-heading">
+        <h1 id="map-heading">Territory health map</h1>
+        <p class="lede">
+          Same index, rendered as color. Green is good acoustic quality; red is
+          critical; gray means no data yet.
+        </p>
+        <div
+          id="map"
+          class="map"
+          role="img"
+          aria-label="Demo health map cells for a sample territory"
+        ></div>
+        <ul class="legend" aria-label="Health legend">
+          <li><span class="swatch good" aria-hidden="true"></span> Good</li>
+          <li>
+            <span class="swatch critical" aria-hidden="true"></span> Critical
+          </li>
+          <li>
+            <span class="swatch unknown" aria-hidden="true"></span> No data
+          </li>
+        </ul>
+      </section>
+      <section class="recordings" aria-labelledby="rec-heading">
+        <h2 id="rec-heading">Recordings</h2>
+        <p class="lede">Simple list — own and public points (demo seed).</p>
+        <ul id="points" class="points"></ul>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

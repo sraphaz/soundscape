@@ -1,0 +1,84 @@
+openapi: 3.0.3
+info:
+  title: Soundscape API
+  version: 0.1.0
+  description: |
+    Lean MVP API for the collaborative bioacoustic base.
+    Read health/map cells and list acoustic points; contribution POST is scaffold-only.
+  license:
+    name: MIT
+servers:
+  - url: http://localhost:8787
+    description: Local scaffold
+paths:
+  /v1/health:
+    get:
+      summary: Service health
+      responses:
+        "200":
+          description: OK
+  /v1/health-map:
+    get:
+      summary: Territory health map cells
+      responses:
+        "200":
+          description: Cells with signal good | critical | unknown
+  /v1/points:
+    get:
+      summary: List acoustic points
+      parameters:
+        - name: public
+          in: query
+          schema:
+            type: string
+            enum: ["1"]
+          description: If 1, only points with publicRecording
+      responses:
+        "200":
+          description: Point list
+    post:
+      summary: Contribute a listening node (in-memory scaffold)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [lat, lon]
+              properties:
+                lat: { type: number }
+                lon: { type: number }
+                healthScore: { type: number, nullable: true }
+                label: { type: string }
+                publicRecording: { type: boolean }
+      responses:
+        "201":
+          description: Created
+  /v1/points/{id}:
+    get:
+      summary: Get one point
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Point
+        "404":
+          description: Not found
+  /v1/points/{id}/recording:
+    get:
+      summary: Recording metadata (binary audio TBD)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Metadata stub
+        "403":
+          description: Not public
+        "404":
+          description: Not found

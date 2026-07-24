@@ -1,0 +1,18 @@
+{
+  "name": "soundscape",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Distributed collaborative bioacoustic base for territories",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "dev:api": "pnpm --filter @soundscape/api dev",
+    "dev:web": "pnpm --filter @soundscape/web dev",
+    "test": "pnpm -r run test",
+    "typecheck": "pnpm -r run typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
